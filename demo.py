@@ -29,11 +29,11 @@ def main():
     x = torch.linspace(-2,2,200).unsqueeze(1).to(device)
     y = 3*x + 2 + .2*torch.randn_like(x)
     order = torch.randperm(len(x),device=device)
-    tr,te = order[:160],order[160:]
+    line_train,line_test = order[:160],order[160:]
     line = nn.Linear(1,1).to(device)
-    fit(line,x[tr],y[tr],nn.MSELoss(),80)
+    fit(line,x[line_train],y[line_train],nn.MSELoss(),80)
     with torch.inference_mode():
-        rmse = (line(x[te])-y[te]).square().mean().sqrt().item()
+        rmse = (line(x[line_test])-y[line_test]).square().mean().sqrt().item()
         print(f'Droite apprise : y = {line.weight.item():.3f}x + {line.bias.item():.3f}, RMSE {rmse:.3f}')
     xy = torch.cat([torch.randn(160,2)-1,torch.randn(160,2)+1]).to(device)
     labels = torch.arange(2,device=device).repeat_interleave(160)
@@ -58,7 +58,7 @@ def main():
         gx,gy = torch.meshgrid(grid,grid,indexing='xy')
         classes = reloaded(torch.stack((gx,gy),-1)).argmax(-1)
         fig,axes=plt.subplots(1,2,figsize=(10,4))
-        axes[0].scatter(x[te].cpu(),y[te].cpu(),s=8)
+        axes[0].scatter(x[line_test].cpu(),y[line_test].cpu(),s=8)
         axes[0].plot(x.cpu(),line(x).cpu(),color='black')
         axes[0].set_title('Régression et points de test')
         axes[1].contourf(gx.cpu(),gy.cpu(),classes.cpu(),alpha=.25)
