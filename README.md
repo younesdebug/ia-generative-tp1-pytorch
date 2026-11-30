@@ -2,7 +2,7 @@
 
 Younes Radouani · EMSI Casablanca · 5IA G2
 
-Ouvrir **PyTorch.ipynb**. Avec Python 3.11 et uv, lancer `uv sync --python 3.11` puis `uv run jupyter lab PyTorch.ipynb`. Exécuter les cellules dans l’ordre. Le premier lancement télécharge MNIST.
+La première partie reprend la démonstration en exécutant `uv run python demo.py` (tenseurs, régression, classification binaire, frontière et sauvegarde du réseau). Pour les quatre exercices de la seconde partie, ouvrir **PyTorch.ipynb**. Avec Python 3.11 et uv, lancer `uv sync --python 3.11` puis `uv run jupyter lab PyTorch.ipynb`. Exécuter les cellules dans l’ordre. Le premier lancement télécharge MNIST.
 
 | Expérience | Résultat à examiner |
 |---|---|
